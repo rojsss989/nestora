@@ -1,0 +1,13 @@
+{
+  "name": "nestora",
+  "private": true,
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install && npm install",
+    "db:migrate": "npm --prefix server run db:migrate",
+    "seed:admin": "npm --prefix server run seed:admin",
+    "seed:demo": "npm --prefix server run seed:demo",
+    "dev": "concurrently -n api,web \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "build": "npm --prefix client run build"
+  },
+  "devDependencies": { "concurrently": "^8.2.2" }
+}
